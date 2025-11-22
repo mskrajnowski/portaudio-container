@@ -8,12 +8,13 @@ RUN useradd \
     --create-home \
     user
 
-RUN mkdir -p /opt/portaudio-container/
+RUN mkdir -p /opt/portaudio-container \
+    && chown user:user /opt/portaudio-container
 WORKDIR /opt/portaudio-container/
-COPY ./pyproject.toml ./uv.lock ./
+COPY --chown=user:user ./pyproject.toml ./uv.lock ./
 RUN uv sync --locked --no-cache --compile-bytecode
 
-COPY ./ ./
+COPY --chown=user:user ./ ./
 
 USER user
 ENTRYPOINT ["uv", "run", "main.py"]

@@ -1,3 +1,17 @@
 services:
   shell:
     build: .
+    environment:
+      UV_PROJECT_ENVIRONMENT: /home/user/.venv
+    volumes:
+      - .:/opt/portaudio-container:Z
+      - home:/home/user
+    entrypoint: []
+    command: bash
+    userns_mode: keep-id
+
+volumes:
+  home:
+
+x-podman:
+  in_pod: false
