@@ -1,0 +1,21 @@
+# config for rootless podman
+# run with podman-compose -f compose.yml -f compose.podman.yml ...
+# or
+# ln -s compose.podman.yml compose.override.yml
+# podman-compose ...
+
+services:
+  main:
+    # run as host user by mapping the host user ids to the container user ids
+    userns_mode: keep-id:uid=1000,gid=1000
+
+  devcontainer:
+    extends: main
+
+    # fix permission issues with /opt/portaudio-container volume
+    volumes:
+      - .:/opt/portaudio-container:Z
+
+x-podman:
+  # userns_mode: keep-id cannot be used in pods
+  in_pod: false

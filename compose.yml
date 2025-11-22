@@ -1,17 +1,19 @@
 services:
-  shell:
+  main:
     build: .
+    devices:
+      # pass ALSA sound devices
+      - /dev/snd
+
+  devcontainer:
+    extends: main
     environment:
       UV_PROJECT_ENVIRONMENT: /home/user/.venv
     volumes:
-      - .:/opt/portaudio-container:Z
-      - home:/home/user
+      - .:/opt/portaudio-container
+      - devcontainer_home:/home/user
     entrypoint: []
     command: bash
-    userns_mode: keep-id
 
 volumes:
-  home:
-
-x-podman:
-  in_pod: false
+  devcontainer_home:

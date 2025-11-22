@@ -1,0 +1,16 @@
+# config for docker (rootful)
+# run with docker compose -f compose.yml -f compose.docker.yml ...
+# or
+# ln -s compose.docker.yml compose.override.yml
+# docker compose ...
+
+services:
+  main:
+    group_add:
+      # allow access to /dev/snd
+      # group_add: [audio] doesn't work as that adds the container user
+      # to the container audio group and not the host audio group
+      - ${AUDIO_GID}
+
+  devcontainer:
+    extends: main

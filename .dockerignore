@@ -5,5 +5,5 @@
 /.venv
 
 /compose.yml
-/Containerfile
-/.containerignore
+/Dockerfile
+/.dockerignore
