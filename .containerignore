@@ -1,0 +1,9 @@
+/.gitignore
+/.git
+/.jj
+
+/.venv
+
+/compose.yml
+/Containerfile
+/.containerignore
