@@ -8,6 +8,12 @@ RUN useradd \
     --create-home \
     user
 
+RUN apt-get update -q \
+    && apt-get install -q --no-install-recommends --yes \
+    build-essential \
+    portaudio19-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN mkdir -p /opt/portaudio-container \
     && chown user:user /opt/portaudio-container
 WORKDIR /opt/portaudio-container/
